@@ -1,0 +1,30 @@
+SAMPLE RESUME (replace this file with your own resume text, or set JOBPILOT_RESUME in .env)
+
+Business Analyst — 5+ years across payments, retail banking operations and data analytics.
+
+SUMMARY
+Business Analyst with experience in fintech payments (UPI, merchant acquiring, EDC/POS terminals) and
+healthcare analytics. Works with stakeholders to gather requirements, writes BRDs and FRDs, maps
+as-is and to-be processes, and turns operational data into dashboards and decisions.
+
+SKILLS
+SQL (window functions, CTEs, query optimisation), Python (pandas, NumPy, scikit-learn),
+Power BI, Tableau, Looker Studio, Google BigQuery (GCP), Excel (pivot tables, VLOOKUP),
+requirements gathering, BRD/FRD, process mapping, stakeholder management, UAT,
+MIS reporting, operations, retail banking, Temenos T24, statistics and A/B testing,
+machine learning basics, generative AI and LLM prompt engineering.
+
+EXPERIENCE
+Business Analyst — Payments company (2023 – 2026)
+- Queried merchant and terminal data in SQL to find recurring customer problems and designed
+  processes to fix them.
+- Wrote BRDs/FRDs for new features, tracked delivery with stakeholders and allocated work across teams.
+- Built MIS reports and dashboards for regional operations leadership.
+
+Business Analyst — Healthcare analytics startup (2022 – 2023)
+- Delivered healthcare analysis reports individually and as part of larger project teams.
+- Cleaned and analysed claims and hospital data with Python and SQL.
+
+EDUCATION
+MBA, Business Analytics
+BE, Mechanical Engineering

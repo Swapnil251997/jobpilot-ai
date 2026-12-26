@@ -1,0 +1,4 @@
+company,title,location,work_mode,source,channel,posted_date,applied_date,status,resume_variant,industry,description
+Example Fintech Pvt Ltd,Business Analyst - Payments,Pune,Hybrid,LinkedIn,LinkedIn,2026-12-01,2026-12-03,Viewed,B,Fintech,"Gather requirements, write BRDs and FRDs, SQL and Power BI, UPI payments domain, stakeholder management."
+Example Bank,Senior Business Analyst,Mumbai,Onsite,Naukri,Naukri,2026-12-05,2026-12-06,Shortlisted,B,Banking,"Retail banking, Temenos T24, UAT, Agile, Jira, requirements gathering."
+Example GCC,AI Business Analyst,Remote,Remote,Greenhouse,,2026-12-10,,Saved,,GCC,"GenAI use cases, LLM chatbots, prompt engineering, Python, stakeholder management."

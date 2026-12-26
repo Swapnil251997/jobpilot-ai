@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "engine": "offline-templates",
+    "questions": 20,
+    "execution_accuracy": 0.25,
+    "coverage": 0.6
+  },
+  "results": [
+    {
+      "question": "How many applications have I sent?",
+      "correct": true,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel"
+    },
+    {
+      "question": "How many applications did I send in Pune?",
+      "correct": true,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel WHERE lower(location) = 'pune'"
+    },
+    {
+      "question": "How many offers do I have?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "What is my overall shortlist rate in percent?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "Shortlist rate by channel",
+      "correct": true,
+      "answered": true,
+      "sql": "SELECT channel, COUNT(*) AS applications, ROUND(100.0*AVG(got_response),1) AS response_rate_pct, ROUND(100.0*AVG(was_shortlisted),1) AS shortlist_rate_pct FROM v_application_funnel GROUP BY channel HAVING COUNT(*) >= 3 ORDER BY shortlist_rate_pct DESC"
+    },
+    {
+      "question": "Response rate by industry",
+      "correct": true,
+      "answered": true,
+      "sql": "SELECT industry, COUNT(*) AS applications, ROUND(100.0*AVG(got_response),1) AS response_rate_pct, ROUND(100.0*AVG(was_shortlisted),1) AS shortlist_rate_pct FROM v_application_funnel GROUP BY industry HAVING COUNT(*) >= 3 ORDER BY shortlist_rate_pct DESC"
+    },
+    {
+      "question": "How many applications per resume variant?",
+      "correct": false,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel"
+    },
+    {
+      "question": "Which company did I apply to the most?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "How many remote jobs are in the database?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "How many jobs have I not applied to yet?",
+      "correct": false,
+      "answered": true,
+      "sql": "-- Q: Which jobs have I NOT applied to yet that best fit my skills? (the daily to-do list)\n-- Techniques: CTE with VALUES (my skills), anti-join (LEFT JOIN ... IS NULL), coverage ratio, recency filter\nWITH my_skills(name) AS (\n    VALUES ('SQL'), ('Python'), ('Pandas'), ('NumPy'), ('Excel'), ('Statistics'), ('Power BI'), ('Tableau'),\n           ('Looker Studio'), ('Dashboarding'), ('BigQuery'), ('Requirements Gathering'), ('BRD/FRD'),\n           ('Process Mapping'), ('Stakeholder Management'), ('UAT'), ('Payments'), ('Retail Banking'),\n           ('Temenos T24'), ('Healthcare'), ('Operations'), ('Machine Learning'), ('GenAI / LLMs'),\n           ('Prompt Engineering')\n),\ncoverage AS (\n    SELECT js.job_id,\n           SUM(js.is_required)                                                  AS required_skills,\n           SUM(CASE WHEN js.is_required = 1 AND m.name IS NOT NULL THEN 1 ELSE 0 END) AS required_i_have\n    FROM job_skills js\n    JOIN skills s ON s.skill_id = js.skill_id\n    LEFT JOIN my_skills m ON m.name = s.name\n    GROUP BY js.job_id\n)\nSELECT j.job_id, c.name AS company, j.title, j.location, j.work_mode, j.posted_date,\n       cv.required_i_have || '/' || cv.required_skills                     AS must_haves_covered,\n       ROUND(100.0 * cv.required_i_have / cv.required_skills, 0)           AS coverage_pct\nFROM jobs j\nJOIN companies c   ON c.company_id = j.company_id\nJOIN coverage cv   ON cv.job_id = j.job_id\nLEFT JOIN applications a ON a.job_id = j.job_id\nWHERE a.application_id IS NULL\n  AND j.posted_date >= date((SELECT MAX(posted_date) FROM jobs), '-21 days')\nORDER BY coverage_pct DESC, j.posted_date DESC\nLIMIT 15;\n"
+    },
+    {
+      "question": "Average match score of applications that got an interview",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "Which 5 skills are required most often?",
+      "correct": false,
+      "answered": true,
+      "sql": "-- Q: Which skills does the market ask for most in my target roles?\n-- Techniques: many-to-many join through a bridge table, share-of-total via window SUM\nSELECT\n    s.name                                          AS skill,\n    s.category,\n    COUNT(*)                                        AS jobs_mentioning,\n    SUM(js.is_required)                             AS jobs_requiring,\n    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM jobs), 1) AS pct_of_all_jobs\nFROM job_skills js\nJOIN skills s ON s.skill_id = js.skill_id\nGROUP BY s.skill_id\nORDER BY jobs_mentioning DESC\nLIMIT 20;\n"
+    },
+    {
+      "question": "List the companies where I got an offer",
+      "correct": false,
+      "answered": true,
+      "sql": "SELECT company, title, location, channel, applied_date, current_status FROM v_application_funnel WHERE got_offer = 1 ORDER BY applied_date DESC"
+    },
+    {
+      "question": "How many applications are currently in Interview status?",
+      "correct": false,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel"
+    },
+    {
+      "question": "Number of applications per week",
+      "correct": true,
+      "answered": true,
+      "sql": "-- Q: Am I keeping a steady application rhythm? Weekly volume, 4-week rolling average and running total.\n-- Techniques: strftime date bucketing, window frames (ROWS BETWEEN), running SUM\nWITH weekly AS (\n    SELECT\n        date(applied_date, 'weekday 1', '-7 days') AS week_start,   -- Monday of the week\n        COUNT(*)                                  AS applications,\n        SUM(was_shortlisted)                      AS shortlisted\n    FROM v_application_funnel\n    GROUP BY week_start\n)\nSELECT\n    week_start,\n    applications,\n    shortlisted,\n    ROUND(AVG(applications) OVER (ORDER BY week_start ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 1) AS rolling_4wk_avg,\n    SUM(applications) OVER (ORDER BY week_start)                                                    AS running_total\nFROM weekly\nORDER BY week_start;\n"
+    },
+    {
+      "question": "What is the average salary midpoint in lakhs for Senior roles that disclose salary?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "How many applications did I send through Naukri that got shortlisted?",
+      "correct": false,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel"
+    },
+    {
+      "question": "Shortlist rate for applications sent within 1 day of posting vs later",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "Which role family has the most jobs?",
+      "correct": false,
+      "answered": false,
+      "sql": null
+    },
+    {
+      "question": "How many applications got no response at all?",
+      "correct": false,
+      "answered": true,
+      "sql": "SELECT COUNT(*) AS applications, SUM(got_response) AS responses, SUM(was_shortlisted) AS shortlisted, SUM(got_interview) AS interviews, SUM(got_offer) AS offers FROM v_application_funnel"
+    }
+  ]
+}
