@@ -2,7 +2,7 @@
 
 ## Resume bullets (Projects section)
 
-**JobPilot AI — Conversational Job-Search Analytics Assistant** · Python, SQL, scikit-learn, Gemini, Streamlit · github.com/&lt;you&gt;/jobpilot-ai
+**JobPilot AI — Conversational Job-Search Analytics Assistant** · Python, SQL, scikit-learn, Gemini, Streamlit · github.com/Swapnil251997/jobpilot-ai
 
 - Built an LLM-powered chat assistant that answers plain-English questions about a job-search warehouse via text-to-SQL, with 3-layer guardrails (SELECT-only validation, read-only engine connection, timeout) and automatic error self-correction.
 - Designed a SQLite star-schema warehouse and wrote 15 analytical SQL queries (CTEs, window functions, cohorts, top-N per group, median without built-ins) covering funnel, channel and skill-demand questions.

@@ -97,7 +97,7 @@ Selected SQL findings (sample data; full output in [`docs/sql_results.md`](docs/
 ## Run it
 
 ```bash
-git clone https://github.com/<your-username>/jobpilot-ai.git
+git clone https://github.com/Swapnil251997/jobpilot-ai.git
 cd jobpilot-ai
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
@@ -106,6 +106,8 @@ python -m jobpilot.sample_data        # build the sample warehouse (fictional co
 python -m jobpilot.model              # train the shortlist model
 streamlit run app.py                  # open http://localhost:8501
 ```
+
+**Windows shortcut:** double-click `setup_windows.bat` once, then `run_app.bat` (or in VS Code: *Terminal → Run Task*).
 
 Optional — enable the LLM (free key from Google AI Studio):
 
